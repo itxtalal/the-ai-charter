@@ -12,24 +12,27 @@ The backend loads this file from the repo root. Docker Compose also mounts it in
 
 ## Band.ai
 
-| Variable                   | Required                     | Purpose                                  |
-| -------------------------- | ---------------------------- | ---------------------------------------- |
-| `BAND_API_KEY`             | Yes (for real rooms)         | Orchestrator API key for room creation   |
-| `BAND_USER_ID`             | Yes (for real rooms)         | Human participant ID (room owner)        |
-| `SECURITY_AGENT_API_KEY`   | No                           | Falls back to `BAND_API_KEY`             |
-| `ETHICS_AGENT_API_KEY`     | No                           | Falls back to `BAND_API_KEY`             |
-| `LEGAL_AGENT_API_KEY`      | No                           | Falls back to `BAND_API_KEY`             |
-| `PRODUCT_AGENT_API_KEY`    | No                           | Falls back to `BAND_API_KEY`             |
-| `COMPLIANCE_AGENT_API_KEY` | No                           | Falls back to `BAND_API_KEY`             |
-| `SECURITY_AGENT_ID`        | Yes (for real agent invites) | Band participant ID for Security agent   |
-| `ETHICS_AGENT_ID`          | Yes                          | Band participant ID for Ethics agent     |
-| `LEGAL_AGENT_ID`           | Yes                          | Band participant ID for Legal agent      |
-| `PRODUCT_AGENT_ID`         | Yes                          | Band participant ID for Product agent    |
-| `COMPLIANCE_AGENT_ID`      | Yes                          | Band participant ID for Compliance agent |
+| Variable                     | Required                     | Purpose                                                                          |
+| ---------------------------- | ---------------------------- | -------------------------------------------------------------------------------- |
+| `BAND_API_KEY`               | Yes (for real rooms)         | Orchestrator API key for room creation                                           |
+| `BAND_USER_ID`               | Yes (for real rooms)         | Human participant ID (room owner)                                                |
+| `SECURITY_AGENT_API_KEY`     | No                           | Falls back to `BAND_API_KEY`                                                     |
+| `ETHICS_AGENT_API_KEY`       | No                           | Falls back to `BAND_API_KEY`                                                     |
+| `LEGAL_AGENT_API_KEY`        | No                           | Falls back to `BAND_API_KEY`                                                     |
+| `PRODUCT_AGENT_API_KEY`      | No                           | Falls back to `BAND_API_KEY`                                                     |
+| `COMPLIANCE_AGENT_API_KEY`   | No                           | Falls back to `BAND_API_KEY`                                                     |
+| `SECURITY_AGENT_ID`          | Yes (for real agent invites) | Band participant ID for Security agent                                           |
+| `ETHICS_AGENT_ID`            | Yes                          | Band participant ID for Ethics agent                                             |
+| `LEGAL_AGENT_ID`             | Yes                          | Band participant ID for Legal agent                                              |
+| `PRODUCT_AGENT_ID`           | Yes                          | Band participant ID for Product agent                                            |
+| `COMPLIANCE_AGENT_ID`        | Yes                          | Band participant ID for Compliance agent                                         |
+| `ORCHESTRATOR_AGENT_API_KEY` | No                           | Override for the orchestrator role; falls back to the same chain as other agents |
+| `BAND_BASE_URL`              | No                           | Custom Band API base URL (default: `https://app.band.ai`)                        |
+| `THENVOI_BASE_URL`           | No                           | Alternative base URL read before the default fallback                            |
 
 Values starting with `your_` are treated as unconfigured. See `_configured_env()` in [`backend/band.py`](../../backend/band.py).
 
-**Also recognized in code** (not in `.env.example`): `{ROLE}_BAND_API_KEY`, `BAND_{ROLE}_AGENT_ID`, `ORCHESTRATOR_AGENT_API_KEY`, `BAND_BASE_URL`, `THENVOI_BASE_URL`.
+**Also recognized in code** (alternate naming patterns, not in `.env.example`): `{ROLE}_BAND_API_KEY`, `BAND_{ROLE}_AGENT_ID`.
 
 Without valid Band keys, the system falls back to **mock rooms** (`mock-room-*`) with in-memory messages only.
 
@@ -58,8 +61,6 @@ no configured keys → dummy fallback
 ```
 
 When multiple keys are configured and `LLM_PROVIDER` is missing, startup evaluations fail fast instead of silently choosing one provider.
-
-`FEATHERLESS_BASE_URL` and `AIML_BASE_URL` in `.env.example` are not read by `llm_client.py` (URLs are hardcoded there).
 
 ---
 
